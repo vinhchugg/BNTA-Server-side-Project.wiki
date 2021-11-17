@@ -75,7 +75,49 @@ public interface HouseDAO {
     int updateHouse(int id, House house);
 }
 ```
+We used a string variable to store the update SQL command on the houses table and set the values we wanted to update using an unknown variable which is defined in the return value that uses the JDBC API to connect to the database. The simplest example of this in our code is in the createHouse and deleteHouse method:
+```java
+    @Override
+    public int createHouse(House house) {
+        String sql = "INSERT into houses (buildingName, capacity, allotment_id) VALUES (?,?,?);";
+        return jdbcTemplate.update(sql, house.getBuildingName(),house.getCapacity(),house.getAllotment_id());
+    }
+```
+```java
+    @Override
+    public int deleteHouse(int id) {
+        String sql = "DELETE FROM houses WHERE id = ?;";
+        return jdbcTemplate.update(sql, id);
+    }
+```
+When selecting house objects in SQL we had to define a Row Mapper, A Row Mapper is an interface used by JdbcTemplate for mapping rows of a ResultSet on a per-row basis. Implementations of this interface perform the actual work of mapping each row to a result object, but don't need to worry about exception handling. SQLExceptions will be caught and handled by the calling JdbcTemplate.
 
+In the selectAllHouses method, the jdbcTemplate uses Row Mapper to iterate over all the rows and add the results to a collection stored in the houses list:
+```java
+    @Override
+    public List<House> selectAllHouses() {
+        String sql = "SELECT * FROM houses;";
+        var houses = jdbcTemplate.query(sql, rowMapper);
+        return houses;
+    }
+```
+In the selectHouseByID method, the jdbcTemplate uses Row Mapper to find the first result that fulfils the ID condition:
+```java
+    @Override
+    public Optional<House> selectHouseById(int id) {
+        String sql = "SELECT * FROM houses WHERE id = ?;";
+        return jdbcTemplate.query(sql,rowMapper, id).stream().findFirst();
+    }
+```
 
 ## SQL Table
-Description on the SQL table. How the table links to the other tables.
+Houses in the house table have a one-to-one relationship with allotments and a one-to-many relationship with people, although specific people are not referenced in the houses table; rather, capacity is used as a counter to keep track of the number of people assigned to a building. Allotment assignment is done using primary and foreign keys in the PostgreSQL database, shown in the code block below. See [Allotment Class](https://github.com/vinhchugg/BNTA-Server-side-Project/wiki/Allotment-Class) for more details.
+
+```java
+CREATE TABLE houses (
+       id SERIAL PRIMARY KEY,
+       buildingName TEXT,
+       capacity INT NOT NULL,
+       allotment_id INT REFERENCES allotments(id)
+);
+```
