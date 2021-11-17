@@ -42,7 +42,7 @@ The House service class contains business logic that is called before operating 
         }
         return houseDAO.selectHouseById(id);
     }
-'''
+```
 
 ## Data Access Service
 Description on the DataAccessService and its methods.
