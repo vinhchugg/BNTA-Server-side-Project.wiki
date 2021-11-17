@@ -1,5 +1,5 @@
 ## Description
-Description of the purpose of the class
+The Allotment class is used to store data on a given position in a map using an integer x co-ordinate and a letter y co-ordinate.
 
 ## Class POJO
 The Allotment class has three properties:
