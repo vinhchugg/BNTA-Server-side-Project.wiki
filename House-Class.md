@@ -10,7 +10,7 @@ private Integer capacity;// Can be NULL,    The capacity of the house, how many 
 private Integer allotment_id; // Can be NULL,    The allotment of the house, where it is in the city
 ```
 
-The class uses a constructor from the parent class "building", see [Building](https://github.com/vinhchugg/BNTA-Server-side-Project/wiki/Building-Class-(Abstract)) wiki for more details
+The class uses a constructor from the parent class "building", see [Building Class](https://github.com/vinhchugg/BNTA-Server-side-Project/wiki/Building-Class-(Abstract)) for more details
 
 ## Controller
 The Controller class is responsible for mapping HTTP requests to the relevant Java methods required to perform CRUD operations on the database. It supports Get, Post, Delete, and Put requests over HTTP via the methods displayed in the code block below. Whenever a request is made, the corresponding method from the service class is called.
