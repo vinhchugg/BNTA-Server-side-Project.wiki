@@ -111,7 +111,7 @@ In the selectHouseByID method, the jdbcTemplate uses Row Mapper to find the firs
 ```
 
 ## SQL Table
-Houses in the house table have a one-to-one relationship with allotments and a one-to-many relationship with people, although specific people are not referenced in the houses table; rather, capacity is used as a counter to keep track of the number of people assigned to a building. Allotment assignment is done using primary and foreign keys in the PostgreSQL database, shown in the code block below. See [Allotment Class](https://github.com/vinhchugg/BNTA-Server-side-Project/wiki/Allotment-Class) for more details.
+Houses in the houses table have a one-to-one relationship with allotments and a one-to-many relationship with people, although specific people are not referenced in the houses table; rather, capacity is used as a counter to keep track of the number of people assigned to a building. Allotment assignment is done using primary and foreign keys in the PostgreSQL database, shown in the code block below. See [Allotment Class](https://github.com/vinhchugg/BNTA-Server-side-Project/wiki/Allotment-Class) for more details.
 
 ```java
 CREATE TABLE houses (
