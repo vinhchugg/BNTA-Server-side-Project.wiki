@@ -13,7 +13,7 @@ private Integer allotment_id; // Can be NULL,    The allotment of the house, whe
 The class uses a constructor from the parent class "building", see [Building](https://github.com/vinhchugg/BNTA-Server-side-Project/wiki/Building-Class-(Abstract)) wiki for more details
 
 ## Controller
-The Controller class is responsible for mapping HTTP requests to the relevant Java methods required to perform CRUD operations on the database. It supports Get, Post, Delete, and Put requests over HTTP via the following methods:
+The Controller class is responsible for mapping HTTP requests to the relevant Java methods required to perform CRUD operations on the database. It supports Get, Post, Delete, and Put requests over HTTP via the methods displayed in the code block below. Whenever a request is made, the corresponding method from the service class is called.
 ```java
     @GetMapping
     public List<House> getALlHouses(){return houseService.getAllHouses();}
@@ -33,10 +33,16 @@ The Controller class is responsible for mapping HTTP requests to the relevant Ja
     @PutMapping("{id}")
     public void updateHouse(@PathVariable("id") int id, @RequestBody House house){houseService.updateHouse(id,house);}
 ```
-
-
 ## Service
-Description on the Service class and its methods. Also the exceptions that are thrown
+The House service class contains business logic that is called before operating on the SQL database, this includes checks performed and exceptions thrown if the checks fail. For example, before selecting a house by it's ID, we need to check if that house exists and throw an exception if it doesn't:
+```java
+    public Optional<House> getHouseById(int id) {
+        if(houseDAO.selectHouseById(id).isEmpty()){
+            throw new ResourcesNotFoundException("House with id "+id+" doesn't exist!");
+        }
+        return houseDAO.selectHouseById(id);
+    }
+'''
 
 ## Data Access Service
 Description on the DataAccessService and its methods.
