@@ -34,7 +34,7 @@ The Controller class is responsible for mapping HTTP requests to the relevant Ja
     public void updateHouse(@PathVariable("id") int id, @RequestBody House house){houseService.updateHouse(id,house);}
 ```
 ## Service
-The House service class contains business logic that is called before operating on the SQL database, this includes checks performed and exceptions thrown if the checks fail. For example, before selecting a house by it's ID, we need to check if that house exists and throw an exception if it doesn't:
+The House service class contains business logic that is called before operating on the SQL database, this includes checks performed and exceptions thrown if the checks fail. For example, before calling the getHouseByID or deleteHouse method, we need to check if that house exists and throw an exception if it doesn't:
 ```java
     public Optional<House> getHouseById(int id) {
         if(houseDAO.selectHouseById(id).isEmpty()){
@@ -43,9 +43,39 @@ The House service class contains business logic that is called before operating 
         return houseDAO.selectHouseById(id);
     }
 ```
+```java
+   public void deleteHouse(int id) {
+        if(houseDAO.selectHouseById(id).isEmpty()){
+            throw new ResourcesNotFoundException("House with id "+id+" doesn't exist!");
+        }
+        houseDAO.deleteHouse(id);
+    }
+```
+When calling the createHouse method, we need to check if the allotment being assigned to the new house is vacant or not to prevent collisions in the database. If the allotment isn't free, this method throws an exception:
+```java
+public void createHouse(House house) {houseDAO.createHouse(house);
+        for(Building building: buildingService.getAllBuildings() ){
+            if (building.getAllotment_id() == house.getAllotment_id()){
+                throw new IllegalStateException("Allotment "+house.getAllotment_id()+" already has a building on it");
+            }
+            allotmentService.getAllotmentById(house.getAllotment_id());
+        }
+        houseDAO.createHouse(house);
+    }
+```
 
 ## Data Access Service
-Description on the DataAccessService and its methods.
+A Data Access Object (DAO) is defined for interacting with the house class, specifying which argument datatypes each method should accept, and what datatypes are to be returned. Database Access Service implements this DAO:
+```java
+public interface HouseDAO {
+    List<House> selectAllHouses();
+    Optional<House> selectHouseById(int id);
+    int createHouse(House house);
+    int deleteHouse(int id);
+    int updateHouse(int id, House house);
+}
+```
+
 
 ## SQL Table
 Description on the SQL table. How the table links to the other tables.
