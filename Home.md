@@ -89,7 +89,7 @@ A class with a full name (String), house ID (int) and workplace id (int). Multip
 | GET | /citizens?workplace_id={id} | Desired workplace ID in URL | A list of citizens assigned to workplace with given ID, empty list if no workplace with given ID | None |
 | GET | /citizens/{id} | Desired citizen ID in URL | Citizen object | Resource Not Found (404) if no citizen with ID |
 | POST | /citizens | Citizen object. Name cannot be null/have length of 0. Leave house ID/workplace ID null to not assign citizen to house/workplace | None. Creates citizen in database | Internal Server (500) if name is null/has a length of 0. Internal Server (500) if house/workplace being assigned to is at max capacity. Resource Not Found (404) if house/workplace being assigned to does not exist |
-| DELETE | /citizens/{id} | Desired citizen ID in URL | None. Deletes citizen from database | 
+| DELETE | /citizens/{id} | Desired citizen ID in URL | None. Deletes citizen from database | Resource Not Found (404) if no citizen with ID |
 | PUT | /citizens/{id} | Citizen object. Citizen name will not be updated if null/has length of 0. To set house/workplace ID as null (i.e. make citizen homeless/unemployed), pass in 0. Cannot update ID | None. Updates citizen | Resource Not Found (404) if no citizen with ID. Internal Server (500) if no content passed in. Not Modified (304) if nothing would be changed by update. Resource Not Found (404) if house/workplace being assigned to does not exist. Internal Server (500) if house/workplace being assigned to is at max capacity | 
 
 Sample Citizen object:
