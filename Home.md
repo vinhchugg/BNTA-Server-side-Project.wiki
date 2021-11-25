@@ -32,6 +32,7 @@ An abstract class with a building name (String), capacity (int) and allotment ID
 | GET | /buildings | None | A list of all buildings. The list shows all houses followed by all workplaces | None |
 
 For sample objects, see either houses or workplaces below.
+
 ---
 
 ## Houses
